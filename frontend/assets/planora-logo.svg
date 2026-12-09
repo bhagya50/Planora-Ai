@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#A855F7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#080812" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FF2BD6"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="20" fill="#080812"/>
+  <circle cx="60" cy="60" r="46" stroke="url(#ringGrad)" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <circle cx="60" cy="60" r="34" fill="url(#coreGlow)" opacity="0.35"/>
+  <polygon points="60,22 92,41 92,79 60,98 28,79 28,41" stroke="#00F5FF" stroke-width="2.5" fill="#101020" fill-opacity="0.8"/>
+  <polygon points="60,34 80,46 80,74 60,86 40,74 40,46" stroke="#A855F7" stroke-width="2" fill="none"/>
+  <circle cx="60" cy="60" r="10" fill="#00F5FF"/>
+  <circle cx="60" cy="60" r="5" fill="#F8FAFC"/>
+</svg>

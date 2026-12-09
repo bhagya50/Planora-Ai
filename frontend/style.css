@@ -1,0 +1,130 @@
+/* ==========================================================================
+   PLANORA AI — Cyberpunk Futuristic Stylesheet
+   Matches the Google Stitch reference design tokens & animations.
+   ========================================================================== */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Subtle 40px Neon Cyan/Purple Cyber Grid Background */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 245, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom Cyberpunk Scrollbar */
+.scrollbar-subtle::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.25);
+  border-radius: 9999px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 245, 255, 0.45);
+}
+
+/* Smooth Message Entrance Animation */
+@keyframes messageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-enter {
+  animation: messageEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Cyberpunk AI Core Pulse */
+@keyframes corePulse {
+  0%, 100% {
+    box-shadow: 0 0 28px rgba(0, 245, 255, 0.25), 0 0 56px rgba(168, 85, 247, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(0, 245, 255, 0.42), 0 0 74px rgba(255, 43, 214, 0.26);
+  }
+}
+
+.core-glow-pulse {
+  animation: corePulse 3.6s ease-in-out infinite;
+}
+
+/* Typing / Thinking Dots Animation */
+@keyframes neonBounce {
+  0%, 80%, 100% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: neonBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+/* Prompt Card Hover Lift */
+.prompt-card {
+  transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+
+.prompt-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Auto-resize textarea cleanly inside chat input bar */
+#chat-input {
+  resize: none;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* Sidebar conversation item action buttons visible on hover/focus */
+.convo-row .convo-actions {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.convo-row:hover .convo-actions,
+.convo-row:focus-within .convo-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .convo-row .convo-actions {
+    opacity: 1;
+  }
+}

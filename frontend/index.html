@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLANORA AI — Project Idea Planner &amp; Roadmap Generator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-purple': '#A855F7',
+            'electric-cyan': '#00F5FF',
+            'neon-pink': '#FF2BD6',
+            'primary': '#A855F7',
+            'on-primary': '#080812',
+            'primary-container': '#2C0051',
+            'on-primary-container': '#F0DBFF',
+            'secondary': '#00F5FF',
+            'on-secondary': '#080812',
+            'secondary-container': '#003739',
+            'on-secondary-container': '#BFFBFF',
+            'tertiary': '#FF2BD6',
+            'on-tertiary': '#080812',
+            'tertiary-container': '#5F004E',
+            'on-tertiary-container': '#FFD8EE',
+            'surface': '#080812',
+            'on-surface': '#F8FAFC',
+            'on-surface-variant': '#A8A4BD',
+            'surface-container-low': '#0D0D1A',
+            'surface-container': '#101020',
+            'surface-container-high': '#18182E',
+            'surface-container-highest': '#22223E',
+            'outline': '#2E2E4D',
+            'outline-variant': '#1D1D36',
+            'success': '#10B981',
+            'on-success': '#080812',
+            'warning': '#F59E0B',
+            'on-warning': '#080812',
+            'error': '#FF5449',
+            'on-error': '#080812',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Alata"', 'sans-serif'],
+            'headline': ['"Alata"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="h-screen overflow-hidden flex flex-col lg:flex-row bg-surface cyber-grid-bg relative">
+
+    <!-- Mobile / Tablet Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-surface/80 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-[272px] shrink-0 h-full bg-surface-container/95 backdrop-blur-md border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter">
+      <div class="flex-1 overflow-y-auto scrollbar-subtle flex flex-col gap-5 p-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between gap-3 px-1 pt-1">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md overflow-hidden border border-secondary/50 shadow-[0_0_16px_rgba(0,245,255,0.3)] shrink-0 bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmAB4Dx7qRqPc5kRYz82nww3cMeyjb2GqD31zkFEhw3dv5I4c07gDXyPzGsVIfWZZNY29w6u00KndgCY8YrShvQ1CMqn17Og-IzIuky8YCaKNYTLrsp_kD0lvtkBOYfTQZ7PJc8Yc3fnad0x7EPVeXDh8fYotoH7BtSbKl86BkLh1w48xj-a4XHm811gfH5gfT9tqW86DkuJLmFXpwf7Jv40dFbPU5wYtbA8IxdZhLg_Nt1fdvPBn6A8" onerror="this.onerror=null;this.src='assets/planora-logo.svg';" alt="Planora AI Core" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface tracking-wide">PLANORA AI</span>
+              <span class="font-mono text-label-sm text-secondary">THINK. PLAN. BUILD.</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- New Chat Button -->
+        <button id="new-chat-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface-container-high text-on-surface border border-primary/50 shadow-[0_0_18px_rgba(168,85,247,0.2)] hover:border-secondary/70 hover:shadow-[0_0_22px_rgba(0,245,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">add_comment</span>
+          <span class="font-body text-label-lg">New Chat</span>
+        </button>
+
+        <!-- Recent Conversations -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between px-2">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase">Recent Conversations</span>
+          </div>
+          <nav id="recent-conversations-list" aria-label="Recent Conversations" class="flex flex-col gap-1">
+            <!-- Populated dynamically from localStorage -->
+          </nav>
+        </div>
+
+        <!-- Saved Conversations -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between px-2">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase">Saved Conversations</span>
+          </div>
+          <nav id="saved-conversations-list" aria-label="Saved Conversations" class="flex flex-col gap-1">
+            <!-- Populated dynamically from localStorage -->
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom Settings & User Profile -->
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3 shrink-0">
+        <div class="flex items-center justify-between gap-2 px-2 py-2 rounded-md bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="assets/user-avatar.png" onerror="this.onerror=null;this.src='assets/planora-logo.svg';" alt="User Avatar" class="w-9 h-9 rounded-full object-cover border border-primary/50 shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span id="profile-name-display" class="font-body text-title-sm text-on-surface truncate">Alex Rivera</span>
+              <span id="profile-role-display" class="font-body text-body-sm text-on-surface-variant truncate">CS Student • Builder</span>
+            </div>
+          </div>
+          <button id="settings-btn" type="button" aria-label="Settings" title="Assistant Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-secondary hover:border-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <div class="flex-1 flex flex-col h-full min-w-0 relative">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface-container/85 backdrop-blur-md border-b border-outline-variant px-4 sm:px-6 lg:px-8 py-3.5 shrink-0">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high border border-outline text-on-surface hover:border-secondary/60 shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="font-headline text-headline-sm text-on-surface tracking-wide">PLANORA AI</h1>
+                <span class="hidden sm:inline-block text-on-surface-variant">/</span>
+                <p class="hidden sm:inline-block font-body text-body-sm text-on-surface-variant truncate">Your Intelligent Project Planning Assistant</p>
+              </div>
+              <p class="sm:hidden font-body text-body-sm text-on-surface-variant truncate">Your Intelligent Project Planning Assistant</p>
+            </div>
+          </div>
+
+          <!-- Header Actions & Status Indicator -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="save-chat-btn" type="button" title="Save this conversation" aria-label="Save conversation" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-tertiary hover:border-tertiary/50 transition-colors duration-state-change">
+              <span id="save-chat-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">bookmark</span>
+              <span id="save-chat-label" class="hidden md:inline font-mono text-label-sm">SAVE</span>
+            </button>
+
+            <button id="clear-chat-btn" type="button" title="Clear current conversation" aria-label="Clear conversation" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-error hover:border-error/50 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete_sweep</span>
+              <span class="hidden md:inline font-mono text-label-sm">CLEAR</span>
+            </button>
+
+            <span id="ai-status-badge" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-secondary border border-secondary/45 font-mono text-label-sm shadow-[0_0_14px_rgba(0,245,255,0.22)] shrink-0">
+              <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,245,255,0.9)]" aria-hidden="true"></span>
+              <span id="ai-status-text">AI ONLINE</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Chat Stream -->
+      <main id="chat-scroll-area" class="flex-1 overflow-y-auto scrollbar-subtle px-4 sm:px-6 lg:px-8 pt-8 pb-32">
+        <div class="max-w-4xl mx-auto flex flex-col gap-8">
+
+          <!-- WELCOME SCREEN SECTION -->
+          <section id="welcome-section" class="flex flex-col items-center text-center gap-6 py-4">
+            <!-- Glowing AI Assistant Icon -->
+            <div class="relative flex items-center justify-center">
+              <div class="w-20 h-20 rounded-xl overflow-hidden border border-secondary/60 core-glow-pulse bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmAB4Dx7qRqPc5kRYz82nww3cMeyjb2GqD31zkFEhw3dv5I4c07gDXyPzGsVIfWZZNY29w6u00KndgCY8YrShvQ1CMqn17Og-IzIuky8YCaKNYTLrsp_kD0lvtkBOYfTQZ7PJc8Yc3fnad0x7EPVeXDh8fYotoH7BtSbKl86BkLh1w48xj-a4XHm811gfH5gfT9tqW86DkuJLmFXpwf7Jv40dFbPU5wYtbA8IxdZhLg_Nt1fdvPBn6A8" onerror="this.onerror=null;this.src='assets/planora-logo.svg';" alt="Planora AI Assistant" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <!-- Headings & Welcome Message -->
+            <div class="flex flex-col items-center gap-2.5 max-w-2xl">
+              <span class="font-mono text-label-sm text-tertiary tracking-widest uppercase">Think it. Plan it. Build it.</span>
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                THINK. PLAN. BUILD.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-xl">
+                Hello! I&#39;m Planora AI. Tell me what you want to build, and I&#39;ll turn your idea into structured project concepts, tech stacks, and a step-by-step development roadmap.
+              </p>
+            </div>
+
+            <!-- Suggested Prompt Cards -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left">
+              <button type="button" data-prompt="Give me 3 innovative beginner-friendly software project ideas for my portfolio with problem statements, features, and tech stack." class="prompt-card group flex items-start gap-3 p-3.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-outline hover:border-secondary/65 hover:bg-surface-container-high shadow-[0_0_16px_rgba(0,245,255,0.04)] hover:shadow-[0_0_20px_rgba(0,245,255,0.16)] text-left">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-body text-title-sm text-on-surface">Generate project ideas</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Tailored concepts with features</span>
+                </div>
+              </button>
+
+              <button type="button" data-prompt="Help me plan my mini project for a weekend hackathon or college submission." class="prompt-card group flex items-start gap-3 p-3.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-outline hover:border-primary/65 hover:bg-surface-container-high shadow-[0_0_16px_rgba(168,85,247,0.04)] hover:shadow-[0_0_20px_rgba(168,85,247,0.16)] text-left">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">architecture</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-body text-title-sm text-on-surface">Plan my mini project</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Scope, MVP goals &amp; milestones</span>
+                </div>
+              </button>
+
+              <button type="button" data-prompt="Recommend a technology stack for a real-time student collaboration web application." class="prompt-card group flex items-start gap-3 p-3.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-outline hover:border-secondary/65 hover:bg-surface-container-high shadow-[0_0_16px_rgba(0,245,255,0.04)] hover:shadow-[0_0_20px_rgba(0,245,255,0.16)] text-left">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">layers</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-body text-title-sm text-on-surface">Recommend a technology stack</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Frontend, backend &amp; database</span>
+                </div>
+              </button>
+
+              <button type="button" data-prompt="Create a complete 4-week development roadmap for an AI Study Companion web app." class="prompt-card group flex items-start gap-3 p-3.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-outline hover:border-primary/65 hover:bg-surface-container-high shadow-[0_0_16px_rgba(168,85,247,0.04)] hover:shadow-[0_0_20px_rgba(168,85,247,0.16)] text-left">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">route</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-body text-title-sm text-on-surface">Create a development roadmap</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Week-by-week build tasks</span>
+                </div>
+              </button>
+
+              <button type="button" data-prompt="Suggest an AI-based project I can build as a CS student, with features, tech stack, and timeline." class="prompt-card group sm:col-span-2 lg:col-span-2 flex items-start gap-3 p-3.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-outline hover:border-tertiary/65 hover:bg-surface-container-high shadow-[0_0_16px_rgba(255,43,214,0.04)] hover:shadow-[0_0_20px_rgba(255,43,214,0.16)] text-left">
+                <span class="material-symbols-outlined text-[20px] text-tertiary shrink-0 mt-0.5" aria-hidden="true">neurology</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-body text-title-sm text-on-surface">Suggest an AI-based project</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Practical LLM &amp; machine learning ideas with clear learning resources</span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- CHAT CONVERSATION STREAM -->
+          <section id="chat-messages" aria-label="Conversation" class="hidden flex-col gap-6 border-t border-outline-variant pt-6">
+            <!-- Dynamic messages are appended here -->
+          </section>
+
+        </div>
+      </main>
+
+      <!-- FIXED BOTTOM CHAT INPUT AREA -->
+      <footer class="sticky bottom-0 z-20 bg-gradient-to-t from-surface via-surface/95 to-transparent px-4 sm:px-6 lg:px-8 pt-3 pb-5 shrink-0">
+        <div class="max-w-4xl mx-auto flex flex-col gap-2">
+          <!-- Optional Attached Brief Chip -->
+          <div id="attachment-preview" class="hidden items-center justify-between gap-2 px-3 py-1.5 rounded-md bg-surface-container-high border border-secondary/40 text-body-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">description</span>
+              <span id="attachment-name" class="font-mono text-label-sm text-secondary truncate"></span>
+            </div>
+            <button id="remove-attachment-btn" type="button" aria-label="Remove attachment" class="text-on-surface-variant hover:text-error">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <form id="chat-form" class="flex items-end gap-2 sm:gap-3 rounded-xl bg-surface-container/95 backdrop-blur-md border border-outline focus-within:border-secondary/70 focus-within:shadow-[0_0_24px_rgba(0,245,255,0.16)] px-3 sm:px-4 py-2.5 transition-colors duration-state-change">
+            <!-- Attachment Icon (.txt / .md brief) -->
+            <input id="file-input" type="file" accept=".txt,.md,.json" class="hidden">
+            <button id="attach-btn" type="button" aria-label="Attach project brief (.txt or .md)" title="Attach project brief (.txt, .md)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-secondary hover:border-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+            </button>
+
+            <!-- Multi-line Auto-resize Input Field (Enter to send, Shift+Enter for new line) -->
+            <textarea id="chat-input" rows="1" autocomplete="off" placeholder="Describe your project idea or ask Planora anything..." aria-label="Describe your project idea or ask Planora anything" class="flex-1 min-w-0 bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none px-1 py-2 leading-relaxed"></textarea>
+
+            <!-- Enter-to-send Visual Indication -->
+            <div class="hidden md:flex items-center gap-1.5 px-2 py-1 mb-1 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant shrink-0" title="Enter to send • Shift + Enter for new line">
+              <span class="font-mono text-label-sm">Enter</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">keyboard_return</span>
+            </div>
+
+            <!-- Send Button with Neon Glow -->
+            <button id="send-btn" type="submit" aria-label="Send message" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-body text-label-lg shadow-[0_0_20px_rgba(168,85,247,0.45)] hover:bg-on-primary-container hover:shadow-[0_0_26px_rgba(0,245,255,0.5)] disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change shrink-0">
+              <span class="hidden sm:inline">Send</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Lightweight Inline Settings Modal (single-page app) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-surface/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="w-full max-w-md rounded-lg bg-surface-container border border-primary/45 p-6 shadow-[0_0_32px_rgba(168,85,247,0.2)] flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 id="settings-title" class="font-headline text-headline-sm text-on-surface">Assistant Settings</h2>
+        <button id="close-settings-btn" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase">Your Name</span>
+            <input id="setting-user-name" type="text" maxlength="40" class="rounded-md bg-surface-container-low border border-outline text-body-sm text-on-surface focus:border-secondary focus:ring-0 px-3 py-2">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase">Role / Major</span>
+            <input id="setting-user-role" type="text" maxlength="40" class="rounded-md bg-surface-container-low border border-outline text-body-sm text-on-surface focus:border-secondary focus:ring-0 px-3 py-2">
+          </label>
+        </div>
+
+        <label class="flex items-center justify-between gap-4 p-3 rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-body text-title-sm text-on-surface">Beginner-Friendly Explanations</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Include step-by-step setup tips in roadmaps</span>
+          </div>
+          <input id="setting-beginner-mode" type="checkbox" checked aria-label="Beginner-Friendly Explanations" class="rounded bg-surface-container-high border-outline text-secondary focus:ring-secondary">
+        </label>
+
+        <div class="flex items-center justify-between gap-4 p-3 rounded-md bg-surface-container-low border border-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-body text-title-sm text-on-surface">Default Sprint Length</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Preferred timeline for generated roadmaps</span>
+          </div>
+          <select id="setting-sprint-length" aria-label="Default Sprint Length" class="rounded-sm bg-secondary-container text-on-secondary-container border border-secondary/35 font-mono text-label-sm px-2.5 py-1 focus:ring-secondary focus:border-secondary">
+            <option value="2 Weeks">2 WEEKS</option>
+            <option value="4 Weeks" selected>4 WEEKS</option>
+            <option value="6 Weeks">6 WEEKS</option>
+          </select>
+        </div>
+
+        <button id="clear-all-history-btn" type="button" class="w-full py-2 rounded-md bg-surface-container-low border border-error/40 text-error font-body text-label-md hover:bg-error/10 transition-colors duration-state-change">
+          Clear All Saved &amp; Recent Chats
+        </button>
+      </div>
+
+      <button id="save-settings-btn" type="button" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg shadow-[0_0_16px_rgba(168,85,247,0.35)] hover:bg-on-primary-container transition-colors duration-state-change">
+        Save &amp; Done
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
